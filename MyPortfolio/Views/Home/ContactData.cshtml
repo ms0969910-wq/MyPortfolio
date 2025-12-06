@@ -1,0 +1,54 @@
+﻿@model System.Data.DataTable
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>ContactData</title>
+    <link href="~/Content/assets/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <h1 class="text-center mt-5">List of Contact Data</h1>
+    <div class="row">
+        <div class="col-sm-10">
+            <table class="table table-bordered table-striped table-hover">
+                <thead>
+                <tbody>
+
+                    <tr>
+                        <td><b>Id</b></td>
+                        <td><b>Name</b></td>
+                        <td><b>Email</b></td>
+                        <td><b>Mobile</b></td>
+                        <td><b>Subject</b></td>
+                        <td><b>Message</b></td>
+                    </tr>  
+
+                </tbody>
+                </thead>
+                <tbody>
+                    @if (Model.Rows.Count > 0)
+                    {
+                        foreach (System.Data.DataRow row in Model.Rows)
+                        {
+                           <tr>
+                             <td>@row["ContactID"]</td>
+                             <td>@row["FullName"]</td>
+                             <td>@row["Email"]</td>
+                             <td>@row["Mobile"]</td>
+                             <td>@row["Subject"]</td>
+                             <td>@row["Message"]</td>
+                           </tr>
+                         }
+                     }
+                    </tbody>
+                </table>
+
+        </div>
+    </div>
+</body>
+</html>
